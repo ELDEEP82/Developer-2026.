@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer 2026</title>
+    <!-- خط القاهرة لمظهر عصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #00695C; /* Dark Green */
+            --secondary-color: #004D40; /* Darker Green */
+            --accent-color: #FFA000; /* Amber */
+            --bg-light: #F4F9F8;
+            --text-dark: #222;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            transition: all 0.3s ease;
+            /* لمنع الاهتزاز عند ظهور شريط التمرير */
+            overflow-x: hidden;
+        }
+
+        /* --- "حاجات جامده": Animated Gradient Background for Hero --- */
+        .hero {
+            background: linear-gradient(-45deg, var(--primary-color), var(--secondary-color), #00796B, var(--primary-color));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            padding: 100px 20px 60px;
+            text-align: center;
+            /* شكل انسيابي */
+            border-bottom-left-radius: 50px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin: 10px 0 0;
+            animation: fadeInUp 1s ease 0.5s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Language Toggle Button --- */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        html[dir="ltr"] .lang-toggle {
+            right: auto;
+            left: 20px;
+        }
+
+        .lang-toggle button {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* إخفاء المحتوى غير النشط */
+        [data-lang="en"] { display: none; }
+        [data-lang="ar"] { display: block; }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            /* تأثير زجاجي */
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 50px 0;
+            /* لإخفاء أي تجاوز أفقي بسبب الأنيميشن */
+            overflow: hidden;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+        }
+
+        /* --- "خانات متحركه": Animated Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            padding: 30px 40px;
+            position: relative;
+            background: #fff;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 7px solid var(--primary-color);
+            /* Animation */
+            opacity: 0;
+            transform: translateY(30px);
+            /* الأنيميشن الرئيسي للظهور */
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        html[dir="ltr"] .timeline-item {
+            border-left: none;
+            border-right: 7px solid var(--primary-color);
+        }
+
+        /* تأخير ظهور العناصر بشكل متتابع */
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(9) { animation-delay: 0.9s; }
+        .timeline-item:nth-child(10) { animation-delay: 1.0s; }
+        .timeline-item:nth-child(11) { animation-delay: 1.1s; }
+        .timeline-item:nth-child(12) { animation-delay: 1.2s; }
+
+        .timeline-item h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin: 10px 0 5px;
+        }
+
+        /* --- Tracks Section --- */
+        .tracks-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .track-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            width: 45%;
+            min-width: 300px;
+            padding: 30px;
+            border-bottom: 7px solid var(--accent-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .track-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        
+        .track-card:nth-child(1) { animation-delay: 0.2s; }
+        .track-card:nth-child(2) { animation-delay: 0.4s; }
+
+        .track-card h3 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .track-card ul {
+            list-style-type: '🌾';
+            padding-right: 20px;
+        }
+        
+        html[dir="ltr"] .track-card ul {
+            padding-right: 0;
+            padding-left: 20px;
+        }
+
+        .track-card li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- "استمارة تقديم كبيرة" --- */
+        #apply {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            /* شكل انسيابي */
+            border-top-right-radius: 50px;
+        }
+
+        #apply h2 {
+            color: white;
+        }
+        
+        /* الاستمارة نفسها بخلفية بيضاء لتبرز */
+        .apply-form {
+            background: #fff;
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 30px auto 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: right;
+            /* أنيميشن للظهور */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        html[dir="ltr"] .apply-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box; /* لضمان عدم تجاوز العرض */
+        }
+        
+        .apply-btn {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            font-size: 1.3em; /* زر أكبر */
+            font-weight: 700;
+            padding: 15px 40px; /* زر أكبر */
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            /* تأثير "نبض" للزر */
+            animation: pulse 2s infinite;
+        }
+
+        .apply-btn:hover {
+            transform: scale(1.1);
+            background-color: #ffc107;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #222;
+            color: #aaa;
+            margin-top: 40px;
+        }
+
+        /* --- Animation Keyframes --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 160, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 160, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 160, 0, 0); }
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- Language Toggle Button -->
+    <div class="lang-toggle">
+        <button id="lang-toggle-btn">English</button>
+    </div>
+
+    <!-- Header Section -->
+    <header class="hero">
+        <h1 data-lang="ar">Developer 2026</h1>
+        <h1 data-lang="en">Developer 2026</h1>
+        
+        <p data-lang="ar">برنامج الـ 12 أسبوعاً "من الصفر إلى الاحتراف" لمطوري الزراعة الرقمية</p>
+        <p data-lang="en">The 12-Week "Zero-to-Hero" Program for Agri-Tech Developers</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#plan" data-lang="ar">الخطة</a><a href="#plan" data-lang="en">The Plan</a></li>
+            <li><a href="#tracks" data-lang="ar">المسارات</a><a href="#tracks" data-lang="en">The Tracks</a></li>
+            <li><a href="#apply" data-lang="ar">قدّم الآن</a><a href="#apply" data-lang="en">Apply Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- The 12-Week Plan Section -->
+    <section id="plan" class="container">
+        <h2 data-lang="ar">الخطة الكاملة (12 أسبوعاً)</h2>
+        <h2 data-lang="en">The Complete 12-Week Plan</h2>
+        
+        <div class="timeline">
+            
+            <!-- Month 1 -->
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 1: الانطلاقة والتفكير الحاسوبي</h3>
+                <h3 data-lang="en">Week 1: Kickoff & Computational Thinking</h3>
+                <h4 data-lang="ar">السيشنات:</h4> <h4 data-lang="en">Sessions:</h4>
+                <p data-lang="ar">الافتتاح والتعريف بالبرنامج، مهارات ناعمة (العمل الجماعي، التفكير النقدي)، تحديد المشكلات في القطاع الزراعي.</p>
+                <p data-lang="en">Program Onboarding & Kickoff, Soft Skills (Teamwork & Critical Thinking), Scoping Problems in Agriculture.</p>
+                <h4 data-lang="ar">المهمة:</h4> <h4 data-lang="en">Task:</h4>
+                <p data-lang="ar">كتابة "وصفة" أو كود زائف (Pseudo-code) لحل مشكلة زراعية.</p>
+                <p data-lang="en">Write pseudo-code for a farming problem (e.g., "When to water a plant?").</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 2: أساسيات Python (الجزء 1)</h3>
+                <h3 data-lang="en">Week 2: Python Fundamentals (Part 1)</h3>
+                <h4 data-lang="ar">السيشنات:</h4> <h4 data-lang="en">Sessions:</h4>
+                <p data-lang="ar">المتغيرات، أنواع البيانات، جمل التحكم (If/Else)، المدخلات والمخرجات.</p>
+                <p data-lang="en">Variables, Data Types, Control Flow (If/Else Statements), User Input/Output.</p>
+                <h4 data-lang="ar">المهمة:</h4> <h4 data-lang="en">Task:</h4>
+                <p data-lang="ar">"مساعد المزارع للطقس": سكربت Python يسأل عن درجة الحرارة ويطبع نصيحة ري.</p>
+                <p data-lang="en">"Weather Advisor": A Python script that asks for temperature and gives watering advice.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 3: أساسيات Python (الجزء 2)</h3>
+                <h3 data-lang="en">Week 3: Python Fundamentals (Part 2)</h3>
+                <h4 data-lang="ar">السيشنات:</h4> <h4 data-lang="en">Sessions:</h4>
+                <p data-lang="ar">الحلقات التكرارية (Loops)، هياكل البيانات (Lists & Dictionaries)، الدوال (Functions).</p>
+                <p data-lang="en">Loops (For & While), Data Structures (Lists & Dictionaries), Functions.</p>
+                <h4 data-lang="ar">المهمة:</h4> <h4 data-lang="en">Task:</h4>
+                <p data-lang="ar">"مدير بيانات المحاصيل": سكربت يستخدم القواميس لتخزين بيانات محاصيل وحساب إجمالي المياه.</p>
+                <p data-lang="en">"Crop Data Manager": A script using dictionaries to store crop data and calculate total water usage.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 4: مقدمة إنترنت الأشياء الزراعي (Agri-IoT)</h3>
+                <h3 data-lang="en">Week 4: Intro to Agri-IoT</h3>
+                <h4 data-lang="ar">السيشنات:</h4> <h4 data-lang="en">Sessions:</h4>
+                <p data-lang="ar">التعامل مع الملفات (CSV)، مقدمة لـ Arduino والحساسات (رطوبة التربة)، ربط Python بـ Arduino.</p>
+                <p data-lang="en">File I/O (CSV), Intro to Arduino & Sensors (Soil Moisture), Connecting Python to Arduino.</p>
+                <h4 data-lang="ar">المهمة (مشروع 0):</h4> <h4 data-lang="en">Task (Project 0):</h4>
+                <p data-lang="ar">"مراقب النبتة الذكي": تجميع دائرة Arduino بحساس، وكتابة سكربت Python يقرأ ويسجل البيانات.</p>
+                <p data-lang="en">"Smart Plant Monitor": Assemble an Arduino sensor circuit; write a Python script to read and log the data.</p>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 5: أساسيات المسار (بيانات / سيبراني)</h3>
+                <h3 data-lang="en">Week 5: Track Foundations (Data / Cyber)</h3>
+                <p data-lang="ar">**بيانات:** مقدمة لتحليل البيانات ومكتبة Pandas. | **سيبراني:** أساسيات الشبكات وأمن أنظمة Linux.</p>
+                <p data-lang="en">**Data:** Intro to Data Analysis & Pandas. | **Cyber:** Networking Basics & Linux Security.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 6: الأدوات الأساسية</h3>
+                <h3 data-lang="en">Week 6: Core Tooling</h3>
+                <p data-lang="ar">**بيانات:** تصوير البيانات (Power BI و Matplotlib). | **سيبراني:** ثغرات الويب (OWASP Top 10).</p>
+                <p data-lang="en">**Data:** Data Visualization (Power BI & Matplotlib). | **Cyber:** Web Vulnerabilities (OWASP Top 10).</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 7: تطبيقات متقدمة</h3>
+                <h3 data-lang="en">Week 7: Advanced Applications</h3>
+                <p data-lang="ar">**بيانات:** مقدمة لتعلم الآلة (ML) ونظم المعلومات الجغرافية (GIS). | **سيبراني:** أمن إنترنت الأشياء (IoT Security).</p>
+                <p data-lang="en">**Data:** Intro to Machine Learning (ML) & GIS. | **Cyber:** IoT Security.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 8: مشروع منتصف المدة</h3>
+                <h3 data-lang="en">Week 8: Mid-Term Project</h3>
+                <p data-lang="ar">**بيانات:** "تقرير كفاءة المزرعة". | **سيبراني:** "تقرير اختبار اختراق" لمشروع 0.</p>
+                <p data-lang="en">**Data:** "Farm Efficiency Report". | **Cyber:** "Penetration Test Report" on Project 0.</p>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 9: تصميم المشروع النهائي (مشترك)</h3>
+                <h3 data-lang="en">Week 9: Capstone Design (Combined)</h3>
+                <p data-lang="ar">الفرق (المختلطة) تقدم خطة وتصميم "هاكاثون المزرعة الرقمية".</p>
+                <p data-lang="en">Mixed teams deliver the design & plan for the "Digital Farm Hackathon".</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 10: "البناء والدفاع" (مشترك)</h3>
+                <h3 data-lang="en">Week 10: "Build & Defend" (Combined)</h3>
+                <p data-lang="ar">فريق البيانات يبني الـ Dashboard، وفريق السيبراني (الأزرق) يؤمن البنية التحتية.</p>
+                <p data-lang="en">Data team builds the live dashboard, Cyber team (Blue Team) secures the infrastructure.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3 data-lang="ar">الأسبوع 11: "التحليل والهجوم" (مشترك)</h3>
+                <h3 data-lang="en">Week 11: "Analyze & Attack" (Combined)</h3>
+                <p data-lang="ar">فريق البيانات يشغل نماذج ML، وفريق السيبراني (الأحمر) يحاول اختراق الفرق الأخرى.</p>
+                <p data-lang="en">Data team runs ML models, Cyber team (Red Team) attempts to hack other teams.</p>
+            </div>
+
+            <div class="timeline-item" style="border-left-color: var(--accent-color); border-right-color: var(--accent-color);">
+                <h3 data-lang="ar">الأسبوع 12: أسبوع المناقشات النهائية (تم التعديل)</h3>
+                <h3 data-lang="en">Week 12: Final Presentations & Discussion Week (Revised)</h3>
+                <h4 data-lang="ar">الأيام 1-4: عروض ومناقشات المشاريع</h4> <h4 data-lang="en">Days 1-4: Project Presentations & Panel Discussions</h4>
+                <p data-lang="ar">أسبوع كامل مخصص للعروض التقديمية للمشاريع النهائية. كل فريق يعرض مشروعه أمام لجنة تحكيم (خبراء تقنيين، خبراء زراعيين، ومنظمين).</p>
+                <p data-lang="en">A full week dedicated to final project presentations. Each team presents to a judging panel (technical experts, agricultural experts, organizers).</p>
+                <h4 data-lang="ar">اليوم 5: المناقشة الختامية والتقييم</h4> <h4 data-lang="en">Day 5: Wrap-up & Feedback Session</h4>
+                <p data-lang="ar">جلسة ختامية مع جميع المتدربين لمناقشة مخرجات البرنامج، وجمع التقييمات، وإعلان النتائج.</p>
+                <p data-lang="en">A final wrap-up session with all trainees to discuss outcomes, gather feedback, and announce results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section id="tracks" class="container">
+        <h2 data-lang="ar">المسارات المتخصصة</h2>
+        <h2 data-lang="en">The Specialized Tracks</h2>
+        
+        <div class="tracks-container">
+            <!-- Track 1: Data -->
+            <div class="track-card">
+                <h3 data-lang="ar">📊 مسار تحليل البيانات الزراعية</h3>
+                <h3 data-lang="en">📊 Agri-Data Analysis Track</h3>
+                <ul>
+                    <li data-lang="ar">تنظيف وتحليل البيانات (Pandas)</li><li data-lang="en">Data Cleaning & Analysis (Pandas)</li>
+                    <li data-lang="ar">بناء لوحات بيانات تفاعلية (Power BI)</li><li data-lang="en">Interactive Dashboards (Power BI)</li>
+                    <li data-lang="ar">نظم المعلومات الجغرافية (GIS)</li><li data-lang="en">Geographic Information Systems (GIS)</li>
+                    <li data-lang="ar">تعلم الآلة للتنبؤ بالمحاصيل</li><li data-lang="en">Machine Learning for Yield Prediction</li>
+                </ul>
+            </div>
+            <!-- Track 2: Cyber -->
+            <div class="track-card">
+                <h3 data-lang="ar">🔒 مسار الأمن السيبراني الزراعي</h3>
+                <h3 data-lang="en">🔒 Agri-Cybersecurity Track</h3>
+                <ul>
+                    <li data-lang="ar">تأمين الشبكات والخوادم (Linux)</li><li data-lang="en">Network & Server Hardening (Linux)</li>
+                    <li data-lang="ar">اختبار اختراق الويب (OWASP Top 10)</li><li data-lang="en">Web Penetration Testing (OWASP)</li>
+                    <li data-lang="ar">أمن إنترنت الأشياء (IoT Security)</li><li data-lang="en">IoT & Hardware Security</li>
+                    <li data-lang="ar">الاستجابة للحوادث (Blue Team)</li><li data-lang="en">Incident Response (Blue Team)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apply Section (Large Form) -->
+    <section id="apply">
+        <div class="container">
+            <h2 data-lang="ar">هل أنت مستعد؟ قدّم الآن!</h2>
+            <h2 data-lang="en">Are You Ready? Apply Now!</h2>
+            
+            <p data-lang="ar">نحن لا نبحث عن مبرمجين. نحن نبحث عن حلالي مشاكل. سنتولى نحن تعليمك الباقي.</p>
+            <p data-lang="en">We aren't looking for programmers. We are looking for problem-solvers. We will teach you the rest.</p>
+            
+            <!-- نموذج التقديم الكبير -->
+            <div class="apply-form">
+                <form>
+                    <div class="form-group">
+                        <label data-lang="ar" for="name">الاسم بالكامل</label>
+                        <label data-lang="en" for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang="ar" for="email">البريد الإلكتروني</label>
+                        <label data-lang="en" for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang="ar" for="phone">رقم الهاتف</label>
+                        <label data-lang="en" for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label data-lang="ar" for="why">لماذا أنت شغوف بالزراعة الرقمية؟ (اشرح باختصار)</label>
+                        <label data-lang="en" for="why">Why are you passionate about Agri-Tech? (Explain briefly)</label>
+                        <textarea id="why" rows="5"></textarea>
+                    </div>
+                    <!-- هذا الزر لن يرسل بيانات حقيقية، هو للعرض فقط -->
+                    <button type="submit" class="apply-btn" data-lang="ar">إرسال التقديم (للعرض)</button>
+                    <button type="submit" class="apply-btn" data-lang="en">Submit Application (Demo)</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-lang="ar">© 2025 برنامج Developer 2026. كل الحقوق محفوظة.</p>
+        <p data-lang="en">© 2025 Developer 2026 Program. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Language Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('lang-toggle-btn');
+            const htmlTag = document.documentElement;
+
+            // تحديد كل العناصر التي تحتاج تبديل
+            const elementsAR = document.querySelectorAll('[data-lang="ar"]');
+            const elementsEN = document.querySelectorAll('[data-lang="en"]');
+
+            let isArabic = true;
+
+            toggleBtn.addEventListener('click', () => {
+                if (isArabic) {
+                    // التبديل إلى الإنجليزية
+                    htmlTag.lang = 'en';
+                    htmlTag.dir = 'ltr';
+                    toggleBtn.textContent = 'العربية';
+                    elementsAR.forEach(el => el.style.display = 'none');
+                    elementsEN.forEach(el => el.style.display = 'block');
+                    isArabic = false;
+                } else {
+                    // التبديل إلى العربية
+                    htmlTag.lang = 'ar';
+                    htmlTag.dir = 'rtl';
+                    toggleBtn.textContent = 'English';
+                    elementsEN.forEach(el => el.style.display = 'none');
+                    elementsAR.forEach(el => el.style.display = 'block');
+                    isArabic = true;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
